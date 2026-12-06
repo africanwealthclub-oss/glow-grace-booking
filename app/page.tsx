@@ -2,8 +2,19 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  CheckCircle2,
+  Clock,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Users,
+} from "lucide-react";
+import {
   DEPOSIT_GHS,
+  HERO_PHOTO,
+  HERO_PHOTO_ALT,
   SALON_PHONE_DISPLAY,
+  SALON_WHATSAPP,
   SERVICES,
   TIME_SLOTS,
   formatDuration,
@@ -146,37 +157,55 @@ export default function HomePage() {
     : "";
 
   return (
-    <main>
+    <main id="top">
       <header className="site-header">
         <div className="container">
-          <div className="brand">
+          <a className="brand" href="#top">
             Glow <span>&amp;</span> Grace
             <small>Salon &amp; Spa — Accra</small>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          </a>
+          <nav className="nav-links" aria-label="Main">
+            <a href="#services">Services</a>
+            <a href="#book">Book</a>
+            <a href="#visit">Visit us</a>
+          </nav>
+          <div className="header-actions">
             <span className="sample-badge">Sample demo</span>
-            <span className="header-phone">{SALON_PHONE_DISPLAY}</span>
+            <a className="header-phone" href="tel:+233240000000">
+              <Phone size={16} />{SALON_PHONE_DISPLAY}
+            </a>
+            <a className="btn btn-gold btn-small header-cta" href="#book">Book now</a>
           </div>
         </div>
       </header>
 
       <section className="hero">
-        <div className="container">
-          <p className="eyebrow">Accra · Hair · Nails · Facials · Massage · Barber</p>
-          <h1>
-            Look good. <em>Feel good.</em>
-            <br />
-            Book in seconds.
-          </h1>
-          <p className="lead">
-            Pick your service, pick your time — and get confirmed instantly.
-            No DMs, no waiting for a call back, no guessing the price.
-          </p>
-          <div className="hero-actions">
-            <a className="btn btn-gold" href="#book">Book now</a>
-            <a className="btn btn-ghost" href="#services">See services &amp; prices</a>
+        <div className="container hero-grid">
+          <div className="hero-copy hero-anim">
+            <p className="eyebrow">Hair, nails, facials, massage and barber — Accra</p>
+            <h1>
+              Look good, feel good, booked in minutes.
+            </h1>
+            <p className="lead">
+              Pick your service, pick your time — and get confirmed instantly.
+              No DMs, no waiting for a call back, no guessing the price.
+            </p>
+            <div className="hero-actions">
+              <a className="btn btn-gold" href="#book">Book now</a>
+              <a className="btn btn-ghost" href="#services">See services &amp; prices</a>
+            </div>
+            <ul className="hero-trust">
+              <li><Clock size={16} /> Open Mon–Sat, 9:00–18:00</li>
+              <li><MapPin size={16} /> Accra</li>
+              <li>Walk-ins welcome, subject to availability</li>
+            </ul>
           </div>
-          <p className="hero-meta">Open Mon–Sat, 9:00–18:00 · Walk-ins welcome, subject to availability</p>
+          <div className="hero-photo-wrap hero-anim">
+            <img className="hero-photo" src={HERO_PHOTO} alt={HERO_PHOTO_ALT} width={1000} height={1250} />
+            <p className="hero-photo-chip">
+              Knotless braids · from <strong>{formatPrice(serviceById("knotless-braids")?.priceGhs ?? 350)}</strong>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -195,17 +224,20 @@ export default function HomePage() {
           <div className="service-grid">
             {SERVICES.map((s) => (
               <article key={s.id} className={`service-card ${serviceId === s.id ? "selected" : ""}`}>
-                <span className="cat">{s.category}</span>
-                <div className="service-top">
-                  <h3>{s.name}</h3>
-                  <span className="service-price">{formatPrice(s.priceGhs)}</span>
-                </div>
-                <p className="service-desc">{s.description}</p>
-                <div className="service-meta">
-                  <span>{formatDuration(s.durationMin)}</span>
-                  <button className="btn btn-outline btn-small" onClick={() => pickService(s.id)}>
-                    Book this
-                  </button>
+                <img className="service-photo" src={s.photo} alt={s.photoAlt} width={1200} height={900} loading="lazy" />
+                <div className="service-body">
+                  <span className="cat">{s.category}</span>
+                  <div className="service-top">
+                    <h3>{s.name}</h3>
+                    <span className="service-price">{formatPrice(s.priceGhs)}</span>
+                  </div>
+                  <p className="service-desc">{s.description}</p>
+                  <div className="service-meta">
+                    <span>{formatDuration(s.durationMin)}</span>
+                    <button className="btn btn-outline btn-small" onClick={() => pickService(s.id)}>
+                      Book this
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}
@@ -235,9 +267,12 @@ export default function HomePage() {
                   <div className="pick-grid">
                     {SERVICES.map((s) => (
                       <button key={s.id} className="pick-card" onClick={() => pickService(s.id)}>
-                        <h4>{s.name}</h4>
-                        <p>{s.category} · {formatDuration(s.durationMin)}</p>
-                        <span className="price">{formatPrice(s.priceGhs)}</span>
+                        <img className="pick-thumb" src={s.photo} alt="" width={112} height={112} loading="lazy" />
+                        <span className="pick-text">
+                          <h4>{s.name}</h4>
+                          <p>{s.category} · {formatDuration(s.durationMin)}</p>
+                          <span className="price">{formatPrice(s.priceGhs)}</span>
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -255,13 +290,19 @@ export default function HomePage() {
                       className="pick-card"
                       onClick={() => pickStaff(staffOptions[0]?.id ?? "")}
                     >
-                      <h4>Any stylist</h4>
-                      <p>Whoever is free soonest for this service</p>
+                      <span className="pick-thumb pick-thumb-icon"><Users size={24} /></span>
+                      <span className="pick-text">
+                        <h4>Any stylist</h4>
+                        <p>Whoever is free soonest for this service</p>
+                      </span>
                     </button>
                     {staffOptions.map((st) => (
                       <button key={st.id} className="pick-card" onClick={() => pickStaff(st.id)}>
-                        <h4>{st.name}</h4>
-                        <p>{st.role}</p>
+                        <img className="pick-thumb" src={st.photo} alt={st.photoAlt} width={112} height={112} loading="lazy" />
+                        <span className="pick-text">
+                          <h4>{st.name}</h4>
+                          <p>{st.role}</p>
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -435,7 +476,7 @@ export default function HomePage() {
               {step === 5 && confirmed && (
                 <>
                   <div className="confirm-card">
-                    <h3>✓ You&apos;re booked!</h3>
+                    <h3><CheckCircle2 size={22} /> You&apos;re booked!</h3>
                     <p>
                       Your appointment is confirmed instantly — no waiting for a call
                       back. Your reference is <strong>{confirmed.ref}</strong>.
@@ -521,7 +562,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section why-band">
         <div className="container">
           <p className="eyebrow">Why booking online works</p>
           <h2 className="section-title">No DMs. No waiting. No double bookings.</h2>
@@ -566,19 +607,49 @@ export default function HomePage() {
         </>
       )}
 
-      <footer className="site-footer">
-        <div className="container">
-          <p>
-            <strong>Glow &amp; Grace Salon &amp; Spa</strong> — Accra · {SALON_PHONE_DISPLAY} · Open Mon–Sat, 9:00–18:00
-          </p>
-          <p>
-            This is a <strong>SAMPLE demo</strong> built to show how online booking
-            works for a salon. Glow &amp; Grace is a fictional salon; all services,
-            prices, staff, phone numbers and bookings are sample data. No real
-            business is represented here.
-          </p>
+      <footer className="site-footer" id="visit">
+        <div className="container footer-grid">
+          <div>
+            <p className="footer-brand">Glow <span>&amp;</span> Grace</p>
+            <p>Salon &amp; Spa — Accra</p>
+            <p className="footer-note">
+              This is a <strong>SAMPLE demo</strong> built to show how online booking
+              works for a salon. Glow &amp; Grace is a fictional salon; all services,
+              prices, staff, phone numbers and bookings are sample data. No real
+              business is represented here.
+            </p>
+          </div>
+          <div>
+            <h3>Visit us</h3>
+            <p>Accra, Ghana</p>
+            <p>Open Mon–Sat, 9:00–18:00 · Closed Sundays</p>
+            <p><a href="tel:+233240000000">{SALON_PHONE_DISPLAY}</a></p>
+            <p>
+              <a href={`https://wa.me/${SALON_WHATSAPP}?text=${encodeURIComponent("Hello Glow & Grace, I'd like to book an appointment.")}`} target="_blank" rel="noreferrer">
+                Chat on WhatsApp
+              </a>
+            </p>
+          </div>
+          <div>
+            <h3>Book</h3>
+            <p><a href="#services">Services &amp; prices</a></p>
+            <p><a href="#book">Book an appointment</a></p>
+            <p>Deposit {formatPrice(DEPOSIT_GHS)} to hold your slot · MoMo or in store</p>
+          </div>
         </div>
       </footer>
+
+      {!(mounted && (step === 3 || step === 4) && service && staff && dateKey && time) && (
+        <a
+          className="wa-float"
+          href={`https://wa.me/${SALON_WHATSAPP}?text=${encodeURIComponent("Hello Glow & Grace, I'd like to book an appointment.")}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat with Glow & Grace on WhatsApp"
+        >
+          <MessageCircle size={26} />
+        </a>
+      )}
     </main>
   );
 }

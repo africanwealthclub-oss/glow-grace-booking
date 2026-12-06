@@ -1,6 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import {
+  CalendarCheck,
+  CheckCircle2,
+  UserX,
+  Users,
+  XCircle,
+} from "lucide-react";
 import { SALON_PHONE_DISPLAY, TIME_SLOTS, formatPrice, serviceById, staffById, STAFF } from "../../lib/data";
 import {
   loadBookings,
@@ -141,9 +148,9 @@ export default function AdminPage() {
               </div>
 
               <div className="stat-row">
-                <div className="stat-card"><div className="num">{todaysBookings.length}</div><div className="lbl">Bookings today</div></div>
-                <div className="stat-card"><div className="num">{customers.length}</div><div className="lbl">Customers on file</div></div>
-                <div className="stat-card"><div className="num">{noShows}</div><div className="lbl">No-shows flagged</div></div>
+                <div className="stat-card"><span className="stat-icon"><CalendarCheck size={20} /></span><div className="num">{todaysBookings.length}</div><div className="lbl">Bookings today</div></div>
+                <div className="stat-card"><span className="stat-icon"><Users size={20} /></span><div className="num">{customers.length}</div><div className="lbl">Customers on file</div></div>
+                <div className="stat-card"><span className="stat-icon"><UserX size={20} /></span><div className="num">{noShows}</div><div className="lbl">No-shows flagged</div></div>
               </div>
 
               <h3>Today&apos;s bookings</h3>
@@ -155,7 +162,7 @@ export default function AdminPage() {
                     <div className="row-top">
                       <h4>{b.time} — {serviceById(b.serviceId)?.name}</h4>
                       <span className={`tag ${b.status === "no-show" ? "tag-noshow" : "tag-confirmed"}`}>
-                        {b.status === "no-show" ? "No-show" : "Confirmed"}
+                        {b.status === "no-show" ? <><XCircle size={12} /> No-show</> : <><CheckCircle2 size={12} /> Confirmed</>}
                       </span>
                     </div>
                     <p className="meta">
